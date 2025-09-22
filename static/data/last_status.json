@@ -1,0 +1,13 @@
+{
+    "mode_lampu": "manual",
+    "mode_blower": "manual",
+    "lampu": 0,
+    "blower": 0,
+    "h_on": 18,
+    "m_on": 0,
+    "h_off": 22,
+    "m_off": 0,
+    "lamp_intensity": 79,
+    "lampconfig": 0,
+    "blowerconfig": 3
+}

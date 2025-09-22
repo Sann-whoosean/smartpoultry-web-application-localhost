@@ -1,0 +1,60 @@
+Array
+(
+    [token] => SECRET_KEY
+    [h_on] => 0
+    [m_on] => 0
+    [h_off] => 0
+    [m_off] => 0
+    [blower] => 1
+    [blowerconfig] => 3
+)
+Array
+(
+    [token] => SECRET_KEY
+    [h_on] => 0
+    [m_on] => 0
+    [h_off] => 0
+    [m_off] => 0
+    [lampu] => 1
+    [lampconfig] => 0
+)
+Array
+(
+    [token] => SECRET_KEY
+    [h_on] => 0
+    [m_on] => 0
+    [h_off] => 0
+    [m_off] => 0
+    [blower] => 1
+    [blowerconfig] => 3
+)
+Array
+(
+    [token] => SECRET_KEY
+    [h_on] => 0
+    [m_on] => 0
+    [h_off] => 0
+    [m_off] => 0
+    [lampu] => 1
+    [lampconfig] => 0
+)
+Array
+(
+    [token] => SECRET_KEY
+    [h_on] => 0
+    [m_on] => 0
+    [h_off] => 0
+    [m_off] => 0
+    [lampu] => 0
+    [lampconfig] => 0
+)
+Array
+(
+    [token] => SECRET_KEY
+    [h_on] => 0
+    [m_on] => 0
+    [h_off] => 0
+    [m_off] => 0
+    [blower] => 0
+    [blowerconfig] => 3
+)

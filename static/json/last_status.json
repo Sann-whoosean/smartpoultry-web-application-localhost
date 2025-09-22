@@ -1,0 +1,11 @@
+{
+    "lampu": 0,
+    "lampconfig": 0,
+    "blower": 0,
+    "blowerconfig": 3,
+    "h_on": 18,
+    "m_on": 0,
+    "h_off": 22,
+    "m_off": 0,
+    "lamp_intensity": 50
+}

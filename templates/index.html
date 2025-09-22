@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Poultry Control</title>
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div id="logo-bar">
+    <img src="{{ url_for('static', filename='img/image-removebg-preview (2).png') }}" alt="Antares">
+    <img src="{{ url_for('static', filename='img/kidiiot-removebg-preview.png') }}" alt="Kidi IoT">
+    <img src="{{ url_for('static', filename='img/telkom-removebg-preview.png') }}" alt="Telkom Indonesia">
+    <img src="{{ url_for('static', filename='img/smkbisa-removebg-preview.png') }}" alt="SMK Bisa">
+  </div>
+
+  <h1>Dashboard Smart Poultry IoT</h1>
+
+  <div class="dashboard">
+
+    <!-- LEFT PANEL -->
+    <div class="left">
+      <div class="sensor-card">
+          <h3>Status Suhu</h3>
+          <div id="temperature" class="value">--</div>
+        <canvas id="chart-temp"></canvas>
+      </div>
+
+      <div class="sensor-card">
+        <h3>Status Amonia</h3>
+        <div id="ammonia" class="value">--</div>
+        <canvas id="chart-ammonia"></canvas>
+      </div>
+
+      <div class="sensor-card">
+        <h3>Status Kelembaban</h3>
+        <div id="humidity" class="value">--</div>
+        <canvas id="chart-hum"></canvas>
+      </div>
+    </div>
+
+
+    <!-- RIGHT PANEL -->
+    <div class="right">
+      <div class="top-controls">
+        <button id="btn-refresh">🔄 Refresh Data</button>
+        <button id="btn-mode">🌙 Mode Gelap</button>
+      </div>
+
+      <div class="sensor-card">
+        <h3>Intensitas Cahaya</h3>
+        <div id="lightValue" class="value">--</div>
+      </div>
+
+      <div class="device-row">
+
+        <!-- Lamp Control -->
+        <div class="card card-lamp">
+          <h3><i class="fas fa-lightbulb"></i> Lampu</h3>
+          <div id="lamp-status" class="status">--</div>
+          <label>Mode :
+            <select id="lamp-mode" onchange="onLampModeChange()">
+              <option value="manual">Manual</option>
+              <option value="auto">Auto</option>
+              <option value="schedule">Schedule</option>
+            </select>
+          </label>
+          <button onclick="toggleDevice('lamp')" id="lamp-btn">ON/OFF</button>
+          <div class="muted">Lamp otomatis: suhu &lt; 20°C → ON</div>
+
+          <div id="lamp-schedule-box">
+            Mulai: <input type="time" id="lamp-start" value="18:00">
+            Selesai: <input type="time" id="lamp-end" value="22:00">
+            <button onclick="startSchedule()">Mulai</button>
+          </div>
+        </div>
+
+        <!-- Fan Control -->
+        <div class="card card-fan">
+          <h3><i class="fas fa-fan"></i> Kipas</h3>
+          <div id="fan-status" class="status">--</div>
+          <label>Mode :
+            <select id="fan-mode" onchange="onFanModeChange()">
+              <option value="manual">Manual</option>
+              <option value="auto">Auto</option>
+            </select>
+          </label>
+          <button onclick="toggleDevice('fan')" id="fan-btn">ON/OFF</button>
+          <div class="muted">Kipas otomatis: suhu &gt; 30°C atau amonia &gt; 50 ppm → ON</div>
+        </div>
+
+        
+      </div>
+      
+      <div class="last-data">
+        <h3>Data Terakhir</h3>
+        <table id="last-data-table">
+          <tr>
+            <th>Waktu</th>
+            <th>Suhu (°C)</th>
+            <th>Kelembaban (%)</th>
+            <th>Amonia (ppm)</th>
+            <th>Lux</th> <!-- ✅ Tambahin Lux -->
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+
+</html>
